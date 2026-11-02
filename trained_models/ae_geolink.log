@@ -1,0 +1,243 @@
+
+
+training model: ae...
+
+training in fold 0...
+training model in training set and tracking performance in validation set..
+final training time in fold 0: 11m 20s
+calculate validation set imputation...
+mode single.1...
+masking single.1 testing mean absolute error:0.1093
+masking single.1 testing mean squared error:0.0343
+masking single.1 testing root-mean squared error:0.1852
+masking single.1 testing r2:0.9509
+masking single.1 testing correlation:0.0242
+mode block.20...
+masking block.20 testing mean absolute error:0.3686
+masking block.20 testing mean squared error:0.2743
+masking block.20 testing root-mean squared error:0.5237
+masking block.20 testing r2:0.6447
+masking block.20 testing correlation:0.1142
+mode block.100...
+masking block.100 testing mean absolute error:0.5201
+masking block.100 testing mean squared error:0.5494
+masking block.100 testing root-mean squared error:0.7412
+masking block.100 testing r2:0.2769
+masking block.100 testing correlation:0.3923
+mode block_all.20...
+masking block_all.20 testing mean absolute error:0.4172
+masking block_all.20 testing mean squared error:0.3377
+masking block_all.20 testing root-mean squared error:0.5811
+masking block_all.20 testing r2:0.5732
+masking block_all.20 testing correlation:0.1790
+mode block_all.100...
+masking block_all.100 testing mean absolute error:0.5406
+masking block_all.100 testing mean squared error:0.5652
+masking block_all.100 testing root-mean squared error:0.7518
+masking block_all.100 testing r2:0.2792
+masking block_all.100 testing correlation:0.4392
+mode profile...
+masking profile testing mean absolute error:0.6149
+masking profile testing mean squared error:0.7895
+masking profile testing root-mean squared error:0.8885
+masking profile testing r2:-0.0252
+masking profile testing correlation:0.9539
+
+training in fold 1...
+training model in training set and tracking performance in validation set..
+final training time in fold 1: 9m 34s
+calculate validation set imputation...
+mode single.1...
+masking single.1 testing mean absolute error:0.1077
+masking single.1 testing mean squared error:0.0318
+masking single.1 testing root-mean squared error:0.1784
+masking single.1 testing r2:0.9528
+masking single.1 testing correlation:0.0231
+mode block.20...
+masking block.20 testing mean absolute error:0.3716
+masking block.20 testing mean squared error:0.2783
+masking block.20 testing root-mean squared error:0.5276
+masking block.20 testing r2:0.5844
+masking block.20 testing correlation:0.1275
+mode block.100...
+masking block.100 testing mean absolute error:0.5496
+masking block.100 testing mean squared error:0.5534
+masking block.100 testing root-mean squared error:0.7439
+masking block.100 testing r2:0.2110
+masking block.100 testing correlation:0.4021
+mode block_all.20...
+masking block_all.20 testing mean absolute error:0.4453
+masking block_all.20 testing mean squared error:0.3683
+masking block_all.20 testing root-mean squared error:0.6068
+masking block_all.20 testing r2:0.4660
+masking block_all.20 testing correlation:0.1984
+mode block_all.100...
+masking block_all.100 testing mean absolute error:0.5518
+masking block_all.100 testing mean squared error:0.5524
+masking block_all.100 testing root-mean squared error:0.7433
+masking block_all.100 testing r2:0.1814
+masking block_all.100 testing correlation:0.4707
+mode profile...
+masking profile testing mean absolute error:0.6215
+masking profile testing mean squared error:0.6784
+masking profile testing root-mean squared error:0.8236
+masking profile testing r2:0.0201
+masking profile testing correlation:0.8496
+
+training in fold 2...
+training model in training set and tracking performance in validation set..
+final training time in fold 2: 11m 12s
+calculate validation set imputation...
+mode single.1...
+masking single.1 testing mean absolute error:0.1162
+masking single.1 testing mean squared error:0.0337
+masking single.1 testing root-mean squared error:0.1835
+masking single.1 testing r2:0.9686
+masking single.1 testing correlation:0.0155
+mode block.20...
+masking block.20 testing mean absolute error:0.3728
+masking block.20 testing mean squared error:0.2872
+masking block.20 testing root-mean squared error:0.5360
+masking block.20 testing r2:0.6895
+masking block.20 testing correlation:0.1213
+mode block.100...
+masking block.100 testing mean absolute error:0.5159
+masking block.100 testing mean squared error:0.5452
+masking block.100 testing root-mean squared error:0.7384
+masking block.100 testing r2:0.3326
+masking block.100 testing correlation:0.3142
+mode block_all.20...
+masking block_all.20 testing mean absolute error:0.4266
+masking block_all.20 testing mean squared error:0.3460
+masking block_all.20 testing root-mean squared error:0.5882
+masking block_all.20 testing r2:0.5756
+masking block_all.20 testing correlation:0.1978
+mode block_all.100...
+masking block_all.100 testing mean absolute error:0.5483
+masking block_all.100 testing mean squared error:0.5766
+masking block_all.100 testing root-mean squared error:0.7593
+masking block_all.100 testing r2:0.2910
+masking block_all.100 testing correlation:0.4150
+mode profile...
+masking profile testing mean absolute error:0.6305
+masking profile testing mean squared error:0.7813
+masking profile testing root-mean squared error:0.8839
+masking profile testing r2:0.0069
+masking profile testing correlation:0.9013
+
+training in fold 3...
+training model in training set and tracking performance in validation set..
+final training time in fold 3: 10m 52s
+calculate validation set imputation...
+mode single.1...
+masking single.1 testing mean absolute error:0.1217
+masking single.1 testing mean squared error:0.0377
+masking single.1 testing root-mean squared error:0.1942
+masking single.1 testing r2:0.9451
+masking single.1 testing correlation:0.0261
+mode block.20...
+masking block.20 testing mean absolute error:0.3565
+masking block.20 testing mean squared error:0.2505
+masking block.20 testing root-mean squared error:0.5005
+masking block.20 testing r2:0.6148
+masking block.20 testing correlation:0.1272
+mode block.100...
+masking block.100 testing mean absolute error:0.4879
+masking block.100 testing mean squared error:0.4560
+masking block.100 testing root-mean squared error:0.6753
+masking block.100 testing r2:0.2069
+masking block.100 testing correlation:0.4430
+mode block_all.20...
+masking block_all.20 testing mean absolute error:0.4265
+masking block_all.20 testing mean squared error:0.3455
+masking block_all.20 testing root-mean squared error:0.5878
+masking block_all.20 testing r2:0.5163
+masking block_all.20 testing correlation:0.2130
+mode block_all.100...
+masking block_all.100 testing mean absolute error:0.5384
+masking block_all.100 testing mean squared error:0.5432
+masking block_all.100 testing root-mean squared error:0.7370
+masking block_all.100 testing r2:0.2334
+masking block_all.100 testing correlation:0.4624
+mode profile...
+masking profile testing mean absolute error:0.5977
+masking profile testing mean squared error:0.6377
+masking profile testing root-mean squared error:0.7986
+masking profile testing r2:0.0056
+masking profile testing correlation:0.9060
+
+training in fold 4...
+training model in training set and tracking performance in validation set..
+final training time in fold 4: 9m 14s
+calculate validation set imputation...
+mode single.1...
+masking single.1 testing mean absolute error:0.1091
+masking single.1 testing mean squared error:0.0287
+masking single.1 testing root-mean squared error:0.1693
+masking single.1 testing r2:0.9556
+masking single.1 testing correlation:0.0221
+mode block.20...
+masking block.20 testing mean absolute error:0.3618
+masking block.20 testing mean squared error:0.2700
+masking block.20 testing root-mean squared error:0.5196
+masking block.20 testing r2:0.5904
+masking block.20 testing correlation:0.1258
+mode block.100...
+masking block.100 testing mean absolute error:0.5005
+masking block.100 testing mean squared error:0.4893
+masking block.100 testing root-mean squared error:0.6995
+masking block.100 testing r2:0.2698
+masking block.100 testing correlation:0.3824
+mode block_all.20...
+masking block_all.20 testing mean absolute error:0.4191
+masking block_all.20 testing mean squared error:0.3384
+masking block_all.20 testing root-mean squared error:0.5817
+masking block_all.20 testing r2:0.5096
+masking block_all.20 testing correlation:0.2012
+mode block_all.100...
+masking block_all.100 testing mean absolute error:0.5252
+masking block_all.100 testing mean squared error:0.5195
+masking block_all.100 testing root-mean squared error:0.7208
+masking block_all.100 testing r2:0.2253
+masking block_all.100 testing correlation:0.4520
+mode profile...
+masking profile testing mean absolute error:0.6020
+masking profile testing mean squared error:0.6678
+masking profile testing root-mean squared error:0.8172
+masking profile testing r2:0.0016
+masking profile testing correlation:0.9023
+final training time: 52m 27s
+----------------------------------------------
+
+
+training-time: 680.0000	574.0000	672.0000	652.0000	554.0000
+validation-mae-single.1: 0.1093	0.1077	0.1162	0.1217	0.1091
+validation-mse-single.1: 0.0343	0.0318	0.0337	0.0377	0.0287
+validation-rmse-single.1: 0.1852	0.1784	0.1835	0.1942	0.1693
+validation-r2-single.1: 0.9509	0.9528	0.9686	0.9451	0.9556
+validation-cc-single.1: 0.0242	0.0231	0.0155	0.0261	0.0221
+validation-mae-block.20: 0.3686	0.3716	0.3728	0.3565	0.3618
+validation-mse-block.20: 0.2743	0.2783	0.2872	0.2505	0.2700
+validation-rmse-block.20: 0.5237	0.5276	0.5360	0.5005	0.5196
+validation-r2-block.20: 0.6447	0.5844	0.6895	0.6148	0.5904
+validation-cc-block.20: 0.1142	0.1275	0.1213	0.1272	0.1258
+validation-mae-block.100: 0.5201	0.5496	0.5159	0.4879	0.5005
+validation-mse-block.100: 0.5494	0.5534	0.5452	0.4560	0.4893
+validation-rmse-block.100: 0.7412	0.7439	0.7384	0.6753	0.6995
+validation-r2-block.100: 0.2769	0.2110	0.3326	0.2069	0.2698
+validation-cc-block.100: 0.3923	0.4021	0.3142	0.4430	0.3824
+validation-mae-block_all.20: 0.4172	0.4453	0.4266	0.4265	0.4191
+validation-mse-block_all.20: 0.3377	0.3683	0.3460	0.3455	0.3384
+validation-rmse-block_all.20: 0.5811	0.6068	0.5882	0.5878	0.5817
+validation-r2-block_all.20: 0.5732	0.4660	0.5756	0.5163	0.5096
+validation-cc-block_all.20: 0.1790	0.1984	0.1978	0.2130	0.2012
+validation-mae-block_all.100: 0.5406	0.5518	0.5483	0.5384	0.5252
+validation-mse-block_all.100: 0.5652	0.5524	0.5766	0.5432	0.5195
+validation-rmse-block_all.100: 0.7518	0.7433	0.7593	0.7370	0.7208
+validation-r2-block_all.100: 0.2792	0.1814	0.2910	0.2334	0.2253
+validation-cc-block_all.100: 0.4392	0.4707	0.4150	0.4624	0.4520
+validation-mae-profile: 0.6149	0.6215	0.6305	0.5977	0.6020
+validation-mse-profile: 0.7895	0.6784	0.7813	0.6377	0.6678
+validation-rmse-profile: 0.8885	0.8236	0.8839	0.7986	0.8172
+validation-r2-profile: -0.0252	0.0201	0.0069	0.0056	0.0016
+validation-cc-profile: 0.9539	0.8496	0.9013	0.9060	0.9023
