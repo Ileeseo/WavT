@@ -6,6 +6,8 @@ Well log curves are frequently incomplete due to tool failures, borehole irregul
 
 The code is built on PyTorch and PyPOTS, and keeps the experiment protocol of the well log imputation benchmark (*Imputation in well log data: A benchmark for machine learning methods*, Gama et al., 2025) so that WavT can be compared against the baselines under the exact same folds, masks and metrics.
 
+> **Note on the code base.** The project architecture of this repository is adapted from the benchmark paper *Imputation in well log data: A benchmark for machine learning methods* (Gama et al., *Computers & Geosciences*, 2025). Its layout is followed here as well: `data/` for the sequence/mask handling, a `Factory` in `models/__init__.py` that instantiates every method behind a common `fit` / `predict` interface, and `main.py` + `cfg.py` as the driver that runs the folds and writes the results. WavT is contributed as an additional method inside that framework — the data pipeline, the baseline implementations and the evaluation protocol are inherited from it, not re-invented.
+
 ## Model overview
 
 `models/wavt.py` implements the full architecture:
