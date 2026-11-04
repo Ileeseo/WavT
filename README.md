@@ -45,7 +45,7 @@ The pipeline is intentionally split in two halves: everything that is fixed goes
 
 **5. Output contract.** Whatever the model predicts is only trusted where data is missing. The forward pass ends with `mask * input + (1 - mask) * prediction`, so measured samples pass through untouched and the imputation is confined to the gaps — which is also why the reported metrics measure recovery of the removed values rather than the model's ability to reproduce the input.
 
-## Training
+## Training and evaluation
 
 ```bash
 python main.py --model wavt --dataset_name geolink \
@@ -63,25 +63,4 @@ python main.py --model wavt --dataset_name taranaki \
                --n_folds 5 --logs GR DTC RHOB
 ```
 
-Useful training flags: `--seed` fixes every random generator (default `17076`), `--epochs` / `--patience` bound the run, `--optimizer adamw` switches the PyPOTS optimizer, and `--output_dir` (default `trained_models`) is where one log per model and dataset is written, e.g. `trained_models/wavt_geolink.log`.
-
-## Testing
-
-Evaluation is driven by `--missing_pattern`; each value becomes a separate experiment on the held-out partition, and MAE / MSE / RMSE / R² are reported for the masked positions only:
-
-```bash
-# only block gaps of 100 samples, and a completely missing GR curve
-python main.py --model wavt --dataset_name geolink \
-               --dataset_dir pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets \
-               --missing_pattern block profile --blocks_size 100 --profiles GR
-```
-
-```bash
-# keep the imputations so they can be plotted afterwards
-python main.py --model wavt --dataset_name geolink \
-               --dataset_dir pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets \
-               --missing_pattern single block --n_points 1 --blocks_size 20 100 \
-               --save_imputation --viz_dir viz_results
-```
-
-`--save_imputation` dumps, for the last fold only, the clean reference, the corrupted input, the imputation and the mask of each experiment as `.npy` files in `--viz_dir`, which is what the figures of the paper are drawn from. Add `--train_patterns single block block_all profile` if the model should also be trained on gaps that span all curves, otherwise a `block_all` test evaluates a layout the model has never seen.
+Useful flags: `--seed` fixes every random generator (default `17076`), `--epochs` / `--patience` bound the run, `--optimizer adamw` switches the PyPOTS optimizer, and `--output_dir` (default `trained_models`) is where one log per model and dataset is written, e.g. `trained_models/wavt_geolink.log`. `--missing_pattern` selects the gap layouts that the fitted model is scored on in the same run — each value is a separate experiment, and MAE / MSE / RMSE / R² are computed on the masked positions only — while `--save_imputation` additionally dumps, for the last fold, the clean reference, the corrupted input, the imputation and the mask of every experiment as `.npy` files in `--viz_dir`.
