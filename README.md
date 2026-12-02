@@ -31,6 +31,17 @@ pip install torch pypots numpy scipy scikit-learn matplotlib
 
 The code was written against PyPOTS ≥ 0.4 but keeps compatibility shims for older releases (`cal_mae`/`calc_mae` renames, the `training_loss` / `validation_metric` arguments of `BaseNNImputer`, `LOCF(first_step_imputation=...)`, `ImputeFormer` availability). With a PyPOTS version in which `pypots.imputation.ImputeFormer` does not exist, the `imputeformer` model is simply unavailable — every other model still runs.
 
+## Quick test
+
+Before launching a full five-fold run, verify that the environment and the shipped data are set up correctly:
+
+```bash
+python examples/quick_test.py --data-only    # NumPy only: checks the data and mask pipeline
+python examples/quick_test.py --epochs 1     # requires torch + pypots; runs on CPU in seconds
+```
+
+The script takes 64 windows from fold 0 of GeoLink, introduces artificial gaps with the same `mask_X` used by the experiments, fits a one-block WavT (`d_model=32`) for one epoch and prints the MAE on the artificially masked positions. A successful run ends with `QUICK TEST PASSED` (`DATA CHECK PASSED` in `--data-only` mode). `--n-samples` and `--data-dir` override the sample count and the dataset location.
+
 ## How the data is handled
 
 The pipeline is intentionally split in two halves: everything that is fixed goes on disk, everything that is random is generated inside the training loop. That is what makes five folds enough to support dozens of experiments.
