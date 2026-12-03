@@ -40,10 +40,10 @@ class Configs:
         parser.add_argument("--profiles", type=str.upper, nargs='+', default=['RAND'])
 
         # 训练时使用的随机缺失模式池 (mode='rand' 从这里抽取)
-        # 默认与原基准一致。若要在测试时评 block_all 等"多曲线同时缺失"的场景,
-        # 需要把 'block_all' 也加进来, 否则模型训练时没见过该分布, 结果会失真。
+        # block（连续区块缺失, 如 block.20 / block.100）不参与训练, 仅在评测时使用。
+        # 若希望训练时也包含 block, 显式传入 --train_patterns single block profile。
         parser.add_argument("--train_patterns", type=str.lower, nargs='+',
-                            default=['single', 'block', 'profile'],
+                            default=['single', 'profile'],
                             choices=['single', 'block', 'block_all', 'profile'],
                             help="patterns sampled during training (mode='rand')")
 
