@@ -34,14 +34,14 @@ The code was written against PyPOTS ≥ 0.4 but keeps compatibility shims for ol
 
 ## Quick test
 
-Before launching a full five-fold run, verify that the environment and the shipped data are set up correctly:
+Before launching a full five-fold run, verify that the environment is set up correctly. The test uses synthetic data and needs no download:
 
 ```bash
 python examples/quick_test.py --data-only    # NumPy only: checks the data and mask pipeline
 python examples/quick_test.py --epochs 1     # requires torch + pypots; runs on CPU in seconds
 ```
 
-The script takes 64 windows from fold 0 of GeoLink, introduces artificial gaps with the same `mask_X` used by the experiments, fits a one-block WavT (`d_model=32`) for one epoch and prints the MAE on the artificially masked positions. A successful run ends with `QUICK TEST PASSED` (`DATA CHECK PASSED` in `--data-only` mode). `--n-samples` and `--data-dir` override the sample count and the dataset location.
+The script builds 64 synthetic 256-sample windows, introduces artificial gaps with the same `mask_X` used by the experiments, fits a one-block WavT (`d_model=32`) for one epoch and prints the MAE on the artificially masked positions. A successful run ends with `QUICK TEST PASSED` (`DATA CHECK PASSED` in `--data-only` mode). `--n-samples` overrides the sample count.
 
 ### Benchmarking the models
 
@@ -59,41 +59,75 @@ python examples/benchmark_models.py --models saits wavt unet --flops --n-train 2
                                     --json benchmark_results.json
 ```
 
-`--dataset_dir` defaults to the fold files shipped in this repository; use
-`--dataset_name taranaki --n_features 3` for the three-curve dataset. The
+`--dataset_dir` defaults to `preprocessed_data`, the output of the preprocessing step below; use `--dataset_dir /path/to/your/preprocessed_data` if you wrote the folds elsewhere. The
 `rf`/`xgboost`/`svm` baselines train one estimator per curve over every sample
 and are slow — request them explicitly and only with a small `--n-train`.
 
-## How the data is handled
+## Data and preprocessing
 
-Two datasets are used, GeoLink and Taranaki, and both use the same four log
-curves: GR, RHOB, NPHI and DTC. Wells that lack any of the selected curves are
-excluded, and the remaining wells are randomly split into five groups for
-five-fold cross-validation.
+Two public datasets are used: **GeoLink** and **Taranaki**. Both are used with
+the same four log curves — GR, RHOB, NPHI and DTC. The raw well logs are **not**
+redistributed in this repository; download them from their original sources
+and run the preprocessing script yourself:
 
-Every curve is cleaned by removing outliers (values below the 1st percentile or
-above the 99th percentile are discarded) and then normalized with Z-score. Each
-well is then divided into continuous valid intervals and cut into
-non-overlapping windows of 256 samples; shorter leftover segments are dropped.
-This gives 4,923 segments for GeoLink and 7,126 for Taranaki.
+- **GeoLink** (Norwegian offshore, 223 wells, 36 lithology classes) —
+  <https://www.geolink-s2.com/> (online database; licence NOLD 2.0). Export the
+  wells you need as `.las` files.
+- **Taranaki Basin** (New Zealand, 407 wells) —
+  <https://doi.org/10.5281/zenodo.3832954> (licence CDLA-Sharing-1.0).
+  Download `taranaki-basin-curated-well-logs.tar.gz` and unpack it.
 
-Further details of the preprocessing can be found in *Imputation in well log
-data: A benchmark for machine learning methods*.
+The preprocessing follows the protocol of *Imputation in well log data: A
+benchmark for machine learning methods* (Gama et al., 2025). Wells missing any
+of the selected curves are dropped; the remaining wells are randomly split
+into five groups for five-fold cross-validation. Each curve is clipped to the
+1st–99th percentile range and Z-score normalized, then each well is cut into
+non-overlapping 256-sample windows (shorter tails discarded), producing 4,923
+GeoLink and 7,126 Taranaki segments.
+
+The script lives in `preprocessing/preprocessing.py` (with its `args.py`). It
+reads `.las` files from a folder, applies the steps above and writes the fold
+`.npy`/`.json` files to `--output_dir`. It needs a few extra packages beyond
+the training requirements:
+
+```bash
+pip install pandas lasio missingno tqdm joblib
+```
+
+```bash
+# GeoLink: point --dataset_dir at the folder containing the exported .las files
+python preprocessing/preprocessing.py --dataset_name geolink \
+       --dataset_dir /path/to/geolink --use_las --las_folder . \
+       --logs GR DTC RHOB NPHI --n_folds 5 --slice_size 256 --slice_stride 256 \
+       --output_dir preprocessed_data
+
+# Taranaki: same command, different dataset name and source folder
+python preprocessing/preprocessing.py --dataset_name taranaki \
+       --dataset_dir /path/to/taranaki --use_las --las_folder . \
+       --logs GR DTC RHOB NPHI --n_folds 5 --slice_size 256 --slice_stride 256 \
+       --output_dir preprocessed_data
+```
+
+Set `--las_folder` to the subfolder of `--dataset_dir` that holds the `.las`
+files (use `.` if they are directly in `--dataset_dir`). The output directory
+contains, for each fold `k`, `*_fold_k_well_log_sliced_train.npy`,
+`*_fold_k_well_log_sliced_val.npy` and their metadata JSON files — exactly the
+layout expected below.
 
 ## Training and evaluation
 
 ```bash
 python main.py --model wavt --dataset_name geolink \
-               --dataset_dir pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets \
+               --dataset_dir preprocessed_data \
                --n_folds 5 --logs GR DTC RHOB NPHI --epochs 500 --patience 100 --batch_size 32 --lr 1e-3
 ```
 
-The script loops over the five folds, fits a fresh WavT per fold on the corrupted training partition, keeps the checkpoint with the lowest validation error on the randomly-masked validation partition, and then scores that checkpoint on the (held-out) validation partition under every requested missing pattern. Training is followed immediately by this evaluation, so a single command produces both halves. Note that `--dataset_dir` must be given explicitly: its default (`preprocessed_data`) is not shipped with the repository, and the script exits if the path does not exist.
+The script loops over the five folds, fits a fresh WavT per fold on the corrupted training partition, keeps the checkpoint with the lowest validation error on the randomly-masked validation partition, and then scores that checkpoint on the (held-out) validation partition under every requested missing pattern. Training is followed immediately by this evaluation, so a single command produces both halves. Note that the dataset is not included in this repository — run the preprocessing above first; `--dataset_dir` must point to its output (`preprocessed_data` by default), and the script exits if the path does not exist.
 
-For the Taranaki subset pass exactly three curve names, in the order they were stored:
+For Taranaki use the same four curves:
 
 ```bash
 python main.py --model wavt --dataset_name taranaki \
-               --dataset_dir pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets \
-               --n_folds 5 --logs GR DTC RHOB --epochs 500 --patience 100
+               --dataset_dir preprocessed_data \
+               --n_folds 5 --logs GR DTC RHOB NPHI --epochs 500 --patience 100
 ```

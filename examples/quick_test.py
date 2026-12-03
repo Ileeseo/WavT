@@ -1,7 +1,8 @@
 """Quick smoke test for the WavT repository.
 
-Runs on CPU with a tiny network and a handful of windows from fold 0 of GeoLink.
-`--data-only` checks the data/mask pipeline with NumPy alone (no PyTorch/PyPOTS).
+Runs on CPU with a tiny network and a handful of synthetic 256-sample windows,
+so it works offline without downloading any dataset. `--data-only` checks the
+data/mask pipeline with NumPy alone (no PyTorch/PyPOTS).
 
     python examples/quick_test.py --data-only
     python examples/quick_test.py --epochs 1 --n-samples 64
@@ -26,9 +27,8 @@ def load_mask_X():
     return module.mask_X
 
 
-def make_split(data_dir, n_samples, mask_X, mode):
-    data = np.load(data_dir / "geolink_fold_0_well_log_sliced_val.npy")
-    data = data[:n_samples]
+def make_split(n_samples, rng, mask_X, mode):
+    data = rng.normal(size=(n_samples, 256, 4))
     x_intact, x, missing_mask, indicating_mask = mask_X(
         data, mode=mode, n_points=1, b_size=[20], rand_pool=["single", "block", "profile"]
     )
@@ -41,18 +41,18 @@ def make_split(data_dir, n_samples, mask_X, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path,
-                        default=ROOT / "pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets")
     parser.add_argument("--n-samples", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--data-only", action="store_true",
                         help="check data and masks only; no PyTorch/PyPOTS required")
     args = parser.parse_args()
 
-    np.random.seed(17076)
+    seed = 17076
+    np.random.seed(seed)
+    rng = np.random.default_rng(seed)
     mask_X = load_mask_X()
-    train_set, train_mask = make_split(args.data_dir, args.n_samples, mask_X, "rand")
-    val_set, val_mask = make_split(args.data_dir, args.n_samples, mask_X, "block")
+    train_set, train_mask = make_split(args.n_samples, rng, mask_X, "rand")
+    val_set, val_mask = make_split(args.n_samples, rng, mask_X, "block")
 
     assert train_set["X"].shape == (args.n_samples, 256, 4)
     assert train_set["indicating_mask"].sum() > 0
@@ -67,7 +67,7 @@ def main():
     from pypots.optim import Adam
     from models.wavt import WavTImputer
 
-    torch.manual_seed(17076)
+    torch.manual_seed(seed)
     model = WavTImputer(
         n_features=4,
         d_model=32,

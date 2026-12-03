@@ -461,7 +461,7 @@ def parse_args() -> argparse.Namespace:
                    type=str.lower, default="geolink",
                    choices=["geolink", "taranaki", "teapot"])
     p.add_argument("--dataset_dir", type=Path,
-                   default=ROOT / "pgeoprj/godeep/dados/l2_datasets/imputation-processed-datasets")
+                   default=ROOT / "preprocessed_data")
     p.add_argument("--fold", type=int, default=0)
     p.add_argument("--slice_len", "--seq_len", dest="slice_len", type=int, default=256)
     p.add_argument("--n_features", type=int, default=4)
