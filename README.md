@@ -24,9 +24,10 @@ The code is built on PyTorch and PyPOTS, and keeps the experiment protocol of th
 - Python ≥ 3.10 (the code uses PEP 604 annotations such as `int | None`)
 - `torch`, `pypots`
 - `numpy`, `scipy`, `scikit-learn`, `matplotlib`
+- `psutil` (only for the benchmark example)
 
 ```bash
-pip install torch pypots numpy scipy scikit-learn matplotlib
+pip install torch pypots numpy scipy scikit-learn matplotlib psutil
 ```
 
 The code was written against PyPOTS ≥ 0.4 but keeps compatibility shims for older releases (`cal_mae`/`calc_mae` renames, the `training_loss` / `validation_metric` arguments of `BaseNNImputer`, `LOCF(first_step_imputation=...)`, `ImputeFormer` availability). With a PyPOTS version in which `pypots.imputation.ImputeFormer` does not exist, the `imputeformer` model is simply unavailable — every other model still runs.
@@ -41,6 +42,27 @@ python examples/quick_test.py --epochs 1     # requires torch + pypots; runs on 
 ```
 
 The script takes 64 windows from fold 0 of GeoLink, introduces artificial gaps with the same `mask_X` used by the experiments, fits a one-block WavT (`d_model=32`) for one epoch and prints the MAE on the artificially masked positions. A successful run ends with `QUICK TEST PASSED` (`DATA CHECK PASSED` in `--data-only` mode). `--n-samples` and `--data-dir` override the sample count and the dataset location.
+
+### Benchmarking the models
+
+`examples/benchmark_models.py` measures the per-epoch training time, peak memory
+and parameter/state-dict size of every imputation model in `models.Factory`. Each
+model is fitted once on a small subset before timing (warmup), then timed over
+`--repeats` epochs; results are printed as a table and saved to CSV/JSON.
+
+```bash
+# quick run: first 512 windows, 1 measured epoch, CPU
+python examples/benchmark_models.py --models wavt --n-train 512 --repeats 1 --device cpu
+
+# all default models, with FLOPs and a JSON report
+python examples/benchmark_models.py --models saits wavt unet --flops --n-train 256 \
+                                    --json benchmark_results.json
+```
+
+`--dataset_dir` defaults to the fold files shipped in this repository; use
+`--dataset_name taranaki --n_features 3` for the three-curve dataset. The
+`rf`/`xgboost`/`svm` baselines train one estimator per curve over every sample
+and are slow — request them explicitly and only with a small `--n-train`.
 
 ## How the data is handled
 
