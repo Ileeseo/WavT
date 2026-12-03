@@ -33,18 +33,17 @@ class Configs:
         parser.add_argument("--batch_size", type=int, default=32, help="Number of sequences in each training batch")
         
         # experiment missing pattern setup
-        parser.add_argument("--missing_pattern", type=str.lower, nargs='+', default=['single', 'block', 'block_all', 'profile'],
+        parser.add_argument("--missing_pattern", type=str.lower, nargs='+', default=['single', 'block', 'profile'],
                             help="missing patterns used to evaluate the trained models")
         parser.add_argument("--n_points", type=int, nargs='+', default=[1], help="number of random missing points in each sequence, defaults to 1")
         parser.add_argument("--blocks_size", type=int, nargs='+', default=[20, 100], help="length of the block of contigual missing points in each sequence")
         parser.add_argument("--profiles", type=str.upper, nargs='+', default=['RAND'])
 
         # 训练时使用的随机缺失模式池 (mode='rand' 从这里抽取)
-        # block（连续区块缺失, 如 block.20 / block.100）不参与训练, 仅在评测时使用。
-        # 若希望训练时也包含 block, 显式传入 --train_patterns single block profile。
+        # block（连续区块缺失, 如 block.20 / block.100）参与训练和评测。
         parser.add_argument("--train_patterns", type=str.lower, nargs='+',
-                            default=['single', 'profile'],
-                            choices=['single', 'block', 'block_all', 'profile'],
+                            default=['single', 'block', 'profile'],
+                            choices=['single', 'block', 'profile'],
                             help="patterns sampled during training (mode='rand')")
 
         # visualization
@@ -95,7 +94,7 @@ class Configs:
         args.experiments = []
         
         for mp in args.missing_pattern:
-            if mp not in ['single', 'block', 'block_all', 'profile']:
+            if mp not in ['single', 'block', 'profile']:
                 print(f"Missing pattern `{mp}` not implemented. Choose one (or more) from ['single', 'block', 'profile'].")
                 exit()
                 
@@ -114,16 +113,6 @@ class Configs:
                 for b in args.blocks_size:
                     exp = {}
                     exp['mode'] = f'block.{b}'
-                    exp['n_points'] = None
-                    exp['b_size'] = b
-                    exp['f_pos'] = None
-
-                    args.experiments.append(exp)
-
-            elif mp == 'block_all':
-                for b in args.blocks_size:
-                    exp = {}
-                    exp['mode'] = f'block_all.{b}'
                     exp['n_points'] = None
                     exp['b_size'] = b
                     exp['f_pos'] = None
