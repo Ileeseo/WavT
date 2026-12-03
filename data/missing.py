@@ -107,9 +107,8 @@ def mask_X(X: np.ndarray, mode: str = 'single',
     @param feat: the value passed to the mask_profile(interval, feat). That is, the column (feature) of the sequence to be masked
     @param nan: the value used to fill artificial missing data at the sequences
     @param rand_pool: 当 mode='rand' 时, 从哪些模式中随机抽取。
-                      默认 ['single','block','profile'] (与原基准一致)。
-                      若想让模型在训练时见过"多条曲线同时缺失", 传入
-                      ['single','block','block_all','profile'] 等。
+                      默认 ['single','profile']（block 连续区块缺失不参与训练）。
+                      若需包含 block 或 block_all, 显式传入对应列表。
 
     @return a tuple with: the original data,
                           the data with artificial missing values,
@@ -120,7 +119,7 @@ def mask_X(X: np.ndarray, mode: str = 'single',
     assert mode in ['single', 'block', 'block_all', 'profile', 'rand']
 
     if rand_pool is None:
-        rand_pool = ['single', 'block', 'profile']
+        rand_pool = ['single', 'profile']
 
     # 确保 b_size 是列表，避免 np.random.choice(100) 在 0~99 随机取值
     if isinstance(b_size, (int, np.integer)):
