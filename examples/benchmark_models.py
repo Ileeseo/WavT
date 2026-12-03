@@ -469,7 +469,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--train_patterns", type=str.lower, nargs="+",
                    default=["single", "block", "profile"],
-                   choices=["single", "block", "block_all", "profile"],
+                   choices=["single", "block", "profile"],
                    help="missing patterns sampled during training")
 
     p.add_argument("--repeats", type=int, default=3, help="measured epochs per model")
