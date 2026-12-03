@@ -122,7 +122,7 @@ python main.py --model wavt --dataset_name geolink \
                --n_folds 5 --logs GR DTC RHOB NPHI --epochs 500 --patience 100 --batch_size 32 --lr 1e-3
 ```
 
-The script loops over the five folds, fits a fresh WavT per fold on the corrupted training partition, keeps the checkpoint with the lowest validation error on the randomly-masked validation partition, and then scores that checkpoint on the (held-out) validation partition under every requested missing pattern. Training is followed immediately by this evaluation, so a single command produces both halves. Note that the dataset is not included in this repository — run the preprocessing above first; `--dataset_dir` must point to its output (`preprocessed_data` by default), and the script exits if the path does not exist.
+The script loops over the five folds, fits a fresh WavT per fold on the corrupted training partition, keeps the checkpoint with the lowest validation error on the randomly-masked validation partition, and then scores that checkpoint on the (held-out) validation partition under every requested missing pattern. By default both training and evaluation use `single`, `block` (block lengths 20 and 100) and `profile` gaps; the all-curves `block_all` pattern is not used. Training is followed immediately by this evaluation, so a single command produces both halves. Note that the dataset is not included in this repository — run the preprocessing above first; `--dataset_dir` must point to its output (`preprocessed_data` by default), and the script exits if the path does not exist.
 
 For Taranaki use the same four curves:
 
